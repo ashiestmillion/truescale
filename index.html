@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>TrueScale — see real size</title>
+<meta name="description" content="See how big something really is before you buy it: in your hand, in your room, next to everyday things, or drawn at true size. Free, private, works on any device.">
+<meta name="theme-color" content="#2563eb" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b1220" media="(prefers-color-scheme: dark)">
+<meta property="og:title" content="TrueScale — see real size">
+<meta property="og:description" content="Paste a product size and see it in your hand, in your room, or next to everyday things.">
+<meta property="og:image" content="icons/og.png">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="stylesheet" href="css/app.css">
+<script type="importmap">
+{ "imports": {
+  "three": "./vendor/three/three.module.min.js",
+  "three/addons/": "./vendor/three/addons/"
+} }
+</script>
+<script type="module" src="js/main.js"></script>
+</head>
+<body>
+<a class="skip" href="#viewer">Skip to the viewer</a>
+<noscript><p class="noscript">TrueScale needs JavaScript turned on.</p></noscript>
+<header class="top">
+  <a class="brand" href="./" aria-label="TrueScale home">
+    <svg aria-hidden="true" viewBox="0 0 32 32" width="28" height="28"><rect x="3" y="9" width="18" height="18" rx="3" fill="currentColor" opacity=".25"/><rect x="11" y="5" width="18" height="18" rx="3" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M3 30h26" stroke="currentColor" stroke-width="2" stroke-dasharray="2 3"/></svg>
+    <span>TrueScale</span>
+  </a>
+  <nav class="top-actions">
+    <button class="btn ghost hidden" id="installBtn" type="button">Install app</button>
+    <button class="btn ghost icon" id="helpBtn" type="button" aria-label="Help and privacy" title="Help and privacy">?</button>
+    <button class="btn ghost icon" id="settingsBtn" type="button" aria-label="Settings" title="Settings">
+      <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M19.4 13a7.6 7.6 0 0 0 0-2l2.1-1.6-2-3.5-2.5 1a7.4 7.4 0 0 0-1.7-1L15 3h-4l-.4 2.9a7.4 7.4 0 0 0-1.7 1l-2.5-1-2 3.5L6.6 11a7.6 7.6 0 0 0 0 2l-2.1 1.6 2 3.5 2.5-1a7.4 7.4 0 0 0 1.7 1L11 21h4l.4-2.9a7.4 7.4 0 0 0 1.7-1l2.5 1 2-3.5zM13 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z"/></svg>
+    </button>
+  </nav>
+</header>
+
+<main class="layout">
+  <aside class="panel" aria-label="Your items">
+    <section class="card" id="inputCard">
+      <h1 class="h1">How big is it, really?</h1>
+      <label class="lbl" for="pasteBox">Paste a size, a product description, or a link with its size</label>
+      <textarea id="pasteBox" rows="3" placeholder="e.g. Middle Size: 7.87*4.53*2.36 Inch" autocomplete="off" autocapitalize="off" spellcheck="false"></textarea>
+      <div class="row gap wrap">
+        <button class="btn primary" id="readBtn" type="button">Show me</button>
+        <button class="btn" id="pasteBtn" type="button" hidden>Paste</button>
+        <button class="btn" id="presetsBtn" type="button">Examples</button>
+        <button class="btn" id="manualBtn" type="button" aria-expanded="false" aria-controls="manualForm">Type it</button>
+      </div>
+      <form id="manualForm" class="manual" hidden>
+        <div class="row gap wrap">
+          <label class="field grow"><span>Name (optional)</span><input id="mName" maxlength="80" placeholder="Cable bag"></label>
+          <label class="field"><span>Shape</span>
+            <select id="mShape">
+              <option value="box">Box</option><option value="flat">Flat (2 sides)</option><option value="cyl">Round (can, bottle)</option><option value="sphere">Ball</option><option value="screen">Screen (diagonal)</option>
+            </select></label>
+        </div>
+        <div class="row gap wrap" id="mDims">
+          <label class="field num"><span id="mL1">Length</span><input id="mA" inputmode="decimal" autocomplete="off"></label>
+          <label class="field num"><span id="mL2">Width</span><input id="mB" inputmode="decimal" autocomplete="off"></label>
+          <label class="field num"><span id="mL3">Height</span><input id="mC" inputmode="decimal" autocomplete="off"></label>
+          <label class="field"><span>Unit</span>
+            <select id="mUnit"><option value="in">inches</option><option value="cm">cm</option><option value="mm">mm</option><option value="m">metres</option><option value="ft">feet</option></select></label>
+          <label class="field" id="mAspectWrap" hidden><span>Shape of screen</span>
+            <select id="mAspect"><option value="16:9">16:9 (TV, monitor)</option><option value="16:10">16:10 (laptop, tablet)</option><option value="4:3">4:3 (iPad, older)</option><option value="21:9">21:9 (ultrawide)</option><option value="19.5:9">19.5:9 (phone)</option><option value="3:2">3:2 (Surface)</option></select></label>
+        </div>
+        <p class="hint" id="mHint">Numbers can be 7.87, 7 7/8 or 7,87.</p>
+        <button class="btn primary" type="submit">Add</button>
+      </form>
+      <div id="candidates" aria-live="polite"></div>
+    </section>
+
+    <section class="card" id="itemsCard" hidden>
+      <div class="row between">
+        <h2 class="h2">Showing</h2>
+        <div class="row gap">
+          <button class="btn small" id="shareBtn" type="button">Share</button>
+          <button class="btn small ghost" id="clearBtn" type="button">Clear</button>
+        </div>
+      </div>
+      <ul id="itemList" class="items"></ul>
+      <details class="saved" id="savedWrap" hidden>
+        <summary>Saved items (<span id="savedCount">0</span>)</summary>
+        <ul id="savedList" class="items small"></ul>
+      </details>
+    </section>
+  </aside>
+
+  <section class="viewer card" id="viewer" aria-label="Viewer" tabindex="-1">
+    <div class="tabs" role="tablist" aria-label="Ways to see the size">
+      <button role="tab" class="tab" data-view="compare" id="tab-compare" aria-controls="view">Compare</button>
+      <button role="tab" class="tab" data-view="words" id="tab-words" aria-controls="view">In words</button>
+      <button role="tab" class="tab" data-view="hand" id="tab-hand" aria-controls="view">In my hand</button>
+      <button role="tab" class="tab" data-view="room" id="tab-room" aria-controls="view">In my room</button>
+      <button role="tab" class="tab" data-view="actual" id="tab-actual" aria-controls="view">Actual size</button>
+      <button role="tab" class="tab" data-view="photo" id="tab-photo" aria-controls="view">On a photo</button>
+    </div>
+    <div id="view" class="view" role="tabpanel" aria-live="polite">
+      <div class="empty">
+        <p class="big">Paste a size to begin.</p>
+        <p>Try one: <button class="link" data-example="Middle Size: 7.87*4.53*2.36 Inch">a cable bag</button>,
+          <button class="link" data-example='65" TV'>a 65″ TV</button>,
+          <button class="link" data-example="Queen mattress 60 x 80 x 10 in">a queen mattress</button>,
+          <button class="link" data-example="Midsize sedan 192 x 72.4 x 57 in">a car</button>.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+<dialog id="dlg" class="dlg" aria-labelledby="dlgTitle">
+  <div class="dlg-inner">
+    <div class="row between"><h2 class="h2" id="dlgTitle"></h2><button class="btn ghost icon" type="button" id="dlgClose" aria-label="Close">✕</button></div>
+    <div id="dlgBody"></div>
+  </div>
+</dialog>
+</body>
+</html>
